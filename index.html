@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gradient Circles + Tic‑Tac‑Toe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f1220;
+      --card: #161a2b;
+      --muted: #9aa3b2;
+      --text: #e8ecf3;
+      --accent: #6ee7ff; /* light aqua */
+      --accent2: #a78bfa; /* violet */
+      --win: #10b981; /* green */
+      --lose: #ef4444; /* red */
+    }
+    * { box-sizing: border-box }
+    body {
+      margin: 0; background: radial-gradient(1200px 800px at 80% -10%, #1b2040 0%, #0f1220 60%), var(--bg);
+      color: var(--text); font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 0 8px; }
+    header h1 { font-size: 1.4rem; letter-spacing: .2px; }
+    .grid { display: grid; gap: 20px; }
+    .cards { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .card { background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)); border: 1px solid rgba(255,255,255,.06); border-radius: 16px; padding: 18px; box-shadow: 0 8px 32px rgba(0,0,0,.3); }
+    .card h3 { margin: 8px 0 12px; font-size: 1rem; color: #cfd7e6 }
+    .muted { color: var(--muted); font-size: .9rem }
+
+    /* --- SVG area --- */
+    .svg-box { display:flex; align-items:center; justify-content:center; aspect-ratio: 1 / 1; width:100%; border-radius: 12px; background: #0c1022; }
+    .svg-box svg { width: 90%; height: 90%; }
+
+    /* --- Tic Tac Toe --- */
+    .t3 { display:grid; grid-template-columns: 1fr; gap: 16px; }
+    .panel { display:flex; flex-wrap:wrap; align-items:center; gap: 12px; justify-content: space-between; }
+    .panel-left { display:flex; align-items:center; gap: 12px; }
+    .select, .btn { appearance:none; background: var(--card); color: var(--text); border: 1px solid rgba(255,255,255,.1); padding: 10px 14px; border-radius: 12px; font-weight:600; cursor:pointer }
+    .btn:disabled { opacity:.6; cursor:not-allowed }
+    .status { color: var(--muted); font-weight:600 }
+
+    .board { --size: 100px; display:grid; grid-template-columns: repeat(3, var(--size)); gap: 10px; justify-content:center; padding: 10px; background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02)); border: 1px solid rgba(255,255,255,.08); border-radius: 16px; }
+    @media (max-width: 520px) { .board { --size: 88px } }
+    .cell { width: var(--size); height: var(--size); display:grid; place-items:center; font-size: calc(var(--size) * .52); font-weight: 700; color: var(--text); background:#0c1022; border: 1px solid rgba(255,255,255,.08); border-radius: 14px; cursor: pointer; transition: transform .12s ease, background .2s ease; }
+    .cell:hover { transform: translateY(-1px); background:#0f1430 }
+    .cell.disabled { cursor: default; opacity:.85 }
+    .cell.win { outline: 2px solid var(--win); box-shadow: 0 0 0 3px rgba(16,185,129,.25) inset }
+
+    footer { text-align:center; color: var(--muted); padding: 24px 0 40px }
+    a { color: var(--accent) }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Graphics & Widgets • Gradient Circles + Tic‑Tac‑Toe</h1>
+    </header>
+
+    <section class="grid cards">
+      <!-- Card 1: Circle with gradient fill that fades to transparency -->
+      <article class="card">
+        <h3>Circle with Gradient (fades to transparency)</h3>
+        <p class="muted">Radial gradient from color → transparent using <code>stop-opacity</code>.</p>
+        <div class="svg-box">
+          <svg viewBox="0 0 200 200" role="img" aria-label="Circle with gradient fade to transparent">
+            <defs>
+              <radialGradient id="radFade" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#6ee7ff" stop-opacity="1"/>
+                <stop offset="60%" stop-color="#6ee7ff" stop-opacity=".6"/>
+                <stop offset="100%" stop-color="#6ee7ff" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="100" cy="100" r="80" fill="url(#radFade)" />
+            <circle cx="100" cy="100" r="80" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="1" />
+          </svg>
+        </div>
+      </article>
+
+      <!-- Card 2: Monoline Solution Icon with gradient stroke -->
+      <article class="card">
+        <h3>Monoline Solution Icon</h3>
+        <p class="muted">Single‑stroke icon with gradient stroke + checkmark.</p>
+        <div class="svg-box">
+          <svg viewBox="0 0 200 200" role="img" aria-label="Monoline solution icon">
+            <defs>
+              <linearGradient id="strokeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#6ee7ff"/>
+                <stop offset="100%" stop-color="#a78bfa"/>
+              </linearGradient>
+            </defs>
+            <circle cx="100" cy="100" r="65" fill="none" stroke="url(#strokeGrad)" stroke-width="8" stroke-linecap="round"/>
+            <path d="M70 100 L92 122 L132 82" fill="none" stroke="url(#strokeGrad)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+      </article>
+
+      <!-- Card 3: Numeric badge "03" inside a soft gradient circle -->
+      <article class="card">
+        <h3>Step Badge: 03</h3>
+        <p class="muted">Soft inner glow + centered number.</p>
+        <div class="svg-box">
+          <svg viewBox="0 0 200 200" role="img" aria-label="Circle badge with 03">
+            <defs>
+              <radialGradient id="badgeGrad" cx="50%" cy="40%" r="60%">
+                <stop offset="0%" stop-color="#a78bfa" stop-opacity=".9"/>
+                <stop offset="100%" stop-color="#a78bfa" stop-opacity=".1"/>
+              </radialGradient>
+            </defs>
+            <circle cx="100" cy="100" r="72" fill="url(#badgeGrad)" />
+            <circle cx="100" cy="100" r="72" fill="none" stroke="rgba(255,255,255,.12)" />
+            <text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" font-size="64" font-weight="700" fill="#eaf2ff">03</text>
+          </svg>
+        </div>
+      </article>
+    </section>
+
+    <!-- Tic Tac Toe Application -->
+    <section style="margin-top:28px" class="card">
+      <h3 style="margin:0 0 6px">Tic‑Tac‑Toe Web Application</h3>
+      <p class="muted" style="margin:0 0 14px">Play vs Friend or AI. The AI uses a smart heuristic (win → block → center → corner → side).</p>
+
+      <div class="t3">
+        <div class="panel">
+          <div class="panel-left">
+            <label for="mode" class="muted">Mode</label>
+            <select id="mode" class="select">
+              <option value="pvp">Player vs Player</option>
+              <option value="ai">Player vs AI</option>
+            </select>
+            <button id="reset" class="btn">Reset</button>
+          </div>
+          <div id="status" class="status">X to move</div>
+        </div>
+
+        <div id="board" class="board"></div>
+      </div>
+    </section>
+
+    <footer>Built with HTML, CSS, SVG & JavaScript</footer>
+  </div>
+
+  <script>
+    const boardEl = document.getElementById('board');
+    const statusEl = document.getElementById('status');
+    const resetBtn = document.getElementById('reset');
+    const modeSel = document.getElementById('mode');
+
+    let board = Array(9).fill(null);
+    let player = 'X';
+    let gameOver = false;
+
+    function renderBoard() {
+      boardEl.innerHTML = '';
+      board.forEach((v, i) => {
+        const c = document.createElement('button');
+        c.className = 'cell' + (v ? ' disabled' : '');
+        c.dataset.idx = i;
+        c.textContent = v ? v : '';
+        c.addEventListener('click', onCellClick, { once: true });
+        boardEl.appendChild(c);
+      });
+    }
+
+    function onCellClick(e) {
+      if (gameOver) return;
+      const i = +e.currentTarget.dataset.idx;
+      if (board[i]) return;
+      move(i, player);
+      const w = getWinner(board);
+      if (w || isFull(board)) return endGame(w);
+
+      if (modeSel.value === 'ai') {
+        setTimeout(() => {
+          const aiIndex = aiMove(board, 'O', 'X');
+          move(aiIndex, 'O');
+          const w2 = getWinner(board);
+          if (w2 || isFull(board)) endGame(w2);
+        }, 250);
+      }
+    }
+
+    function move(index, mark) {
+      board[index] = mark;
+      boardEl.children[index].textContent = mark;
+      boardEl.children[index].classList.add('disabled');
+      player = mark === 'X' ? 'O' : 'X';
+      statusEl.textContent = gameOver ? '' : `${player} to move`;
+    }
+
+    function endGame(winner) {
+      gameOver = true;
+      if (winner) {
+        statusEl.textContent = `${winner} wins!`;
+        const line = winningLine(board);
+        if (line) line.forEach(i => boardEl.children[i].classList.add('win'));
+      } else {
+        statusEl.textContent = `Draw`;
+      }
+      [...boardEl.children].forEach(b => b.classList.add('disabled'));
+    }
+
+    function isFull(b) { return b.every(Boolean); }
+
+    const lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+
+    function getWinner(b) {
+      for (const [a,bc,c] of lines) {
+        if (b[a] && b[a] === b[bc] && b[a] === b[c]) return b[a];
+      }
+      return null;
+    }
+    function winningLine(b) {
+      for (const trip of lines) {
+        const [a,bc,c] = trip;
+        if (b[a] && b[a] === b[bc] && b[a] === b[c]) return trip;
+      }
+      return null;
+    }
+
+    function aiMove(b, me='O', you='X') {
+      for (let i=0;i<9;i++) if (!b[i]) { b[i]=me; if (getWinner(b)===me) { b[i]=null; return i } b[i]=null }
+      for (let i=0;i<9;i++) if (!b[i]) { b[i]=you; if (getWinner(b)===you) { b[i]=null; return i } b[i]=null }
+      if (!b[4]) return 4;
+      const corners=[0,2,6,8].filter(i=>!b[i]); if (corners.length) return corners[Math.floor(Math.random()*corners.length)];
+      const sides=[1,3,5,7].filter(i=>!b[i]); return sides[Math.floor(Math.random()*sides.length)];
+    }
+
+    function reset() {
+      board = Array(9).fill(null);
+      player = 'X';
+      gameOver = false;
+      statusEl.textContent = 'X to move';
+      renderBoard();
+    }
+
+    resetBtn.addEventListener('click', reset);
+    modeSel.addEventListener('change', reset);
+    renderBoard();
+  </script>
+</body>
+</html>
